@@ -1,0 +1,16 @@
+{
+  "name": "jobfill-extension",
+  "version": "1.0.0",
+  "description": "One-click job application autofill Chrome extension",
+  "private": true,
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.260",
+    "typescript": "^5.4.0",
+    "vite": "^5.2.0"
+  }
+}

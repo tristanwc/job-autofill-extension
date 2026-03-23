@@ -1,0 +1,79 @@
+/* ============================================================
+   JobFill — Content Script Styles
+   FAB button + toast notifications injected into ATS pages
+   ============================================================ */
+
+#jobfill-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 50px;
+  background: #1a1a2e;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+#jobfill-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
+  background: #16213e;
+}
+
+#jobfill-fab:active {
+  transform: translateY(0);
+}
+
+#jobfill-fab.jobfill-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+#jobfill-fab.jobfill-loading span {
+  animation: jobfill-pulse 1s ease-in-out infinite;
+}
+
+@keyframes jobfill-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Toast ─────────────────────────────────────────────── */
+
+.jobfill-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999999;
+  max-width: 380px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.jobfill-toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.jobfill-toast--success { background: #0d9488; }
+.jobfill-toast--error   { background: #dc2626; }
+.jobfill-toast--warning { background: #d97706; }
+.jobfill-toast--info    { background: #2563eb; }
